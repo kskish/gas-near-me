@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Button, Card } from "react-magic-ui";
 import "./App.css";
 
 type Station = {
@@ -196,8 +197,9 @@ function App() {
             <p className="eyebrow">THE BEST AROUND YOU</p>
             <h2>Nearby stations</h2>
           </div>
-          <button
+          <Button
             className="sort-button"
+            size="small"
             type="button"
             onClick={() => setAscending((current) => !current)}
             aria-label={`Sort by ${ascending ? "highest" : "lowest"} price`}
@@ -207,7 +209,7 @@ function App() {
               <path d="M8 5v14m0 0-4-4m4 4 4-4M16 19V5m0 0-4 4m4-4 4 4" />
             </svg>
             <span>{ascending ? "Low to high" : "High to low"}</span>
-          </button>
+          </Button>
         </div>
 
         {loading && <div className="message-card">Finding nearby prices…</div>}
@@ -219,7 +221,7 @@ function App() {
         {sortedStations.length > 0 && (
           <div className="station-list">
             {sortedStations.map((station, index) => (
-              <article className="station-card" key={station.stationId}>
+              <Card className="station-card" key={station.stationId} material="frosted" size="medium">
                 <div className="station-topline">
                   <div className="station-identity">
                     <span className="station-number">{String(index + 1).padStart(2, "0")}</span>
@@ -237,7 +239,7 @@ function App() {
                   <span className="distance"><span aria-hidden="true">⌖</span> {station.distanceKm.toFixed(1)} km away</span>
                   <span className="fuel-label"><i /> Regular</span>
                 </div>
-              </article>
+              </Card>
             ))}
           </div>
         )}

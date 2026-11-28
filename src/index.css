@@ -1,4 +1,4 @@
-html { min-width: 320px; min-height: 100%; background: #f2f6f6; }
+html { min-width: 320px; min-height: 100%; background: #f5f5f7; }
 body { min-height: 100vh; }
 #root { min-height: 100vh; }
-::selection { color: #143f37; background: #a9edda; }
+::selection { color: #123b68; background: #b9d9ff; }
